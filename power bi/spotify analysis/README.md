@@ -1,33 +1,11 @@
-# 🎵 Spotify Analysis Dashboard
+# Spotify Power BI report
 
-## 📌 Overview
+[Download the report](spotify%20analysis.pbix) · [Run the Python dashboard](../../streamlit/)
 
-Built an interactive Power BI dashboard analyzing music trends, artist performance, and user listening behavior
-Performed data preprocessing and feature selection to improve visualization accuracy
-Designed KPI-based visuals to highlight popularity drivers and engagement patterns
-Published project with documentation and visuals on GitHub
+Explore the report pages below before downloading the Power BI file. For a separate, interactive analysis of tracks by genre, release year and popularity, use the Streamlit sample.
 
-## 🛠️ Tools Used
-- Power BI  
-- Power Query (Data Cleaning)  
-- DAX (Measures & Calculations)  
+![Spotify report page 1](Screenshot%202025-09-19%20141510.png)
 
-## 🔍 Key Insights
-- Top 10 most-streamed artists and tracks  
-- Correlation between danceability, energy & popularity  
-- Playlist patterns and seasonal streaming trends  
-- Audience engagement across genres  
+![Spotify report page 2](Screenshot%202025-09-19%20141524.png)
 
-## 📸 Dashboard Preview
-*(Add a screenshot of your dashboard here → save as `spotify_dashboard.png` and upload to GitHub)*  
-
-## 📂 Files
-- `spotify analysis.pbix` → Power BI project file  
-- `spotify_dashboard.png` → Dashboard preview screenshot  
-
-## 🚀 How to Use
-1. Download the `.pbix` file.  
-2. Open in Power BI Desktop.  
-3. Explore interactive filters, visuals, and insights.  
-
-
+![Spotify report page 3](Screenshot%202025-09-19%20141545.png)

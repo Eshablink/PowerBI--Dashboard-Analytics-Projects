@@ -1,34 +1,19 @@
-# Truecaller Analysis
+# Truecaller app review analysis
 
-Call Pattern & Spam Trend Analysis | Power BI, SQL, Data Visualization
-Analyzed call records dataset to identify spam patterns, user behavior, and frequency trends
-Created dashboard visualizations to support data-driven insights and reporting
-Integrated SQL-based filtering for structured data exploration
-Hosted complete project with notebook and dashboard files on GitHub
+[Open the analysis notebook](truecaller_sentiment_analysis.ipynb) · [Download the Power BI report](truecaller%20analysis.pbix) · [Explore the Streamlit sample](../../streamlit/truecaller-streamlit/)
 
-## Features
+## What the project measures
 
-- Visualize incoming, outgoing, and spam calls.  
-- Identify top spam numbers and call trends.  
-- Analyze call durations and user behavior patterns.  
-- Optional: Integrated **MySQL database** for structured data storage and querying.
+The notebook processes app store reviews, cleans the text and assigns sentiment using polarity scores. The dashboard lets you compare ratings, review sentiment and mentions of spam. A mention of spam reflects what someone wrote in a review. It cannot establish how many spam calls a person received.
 
-## Project Files
+## Report gallery
 
-- `truecaller analysis.pbix` – Power BI file with dashboards and reports.  
-- `screenshot.png` – Preview of the dashboard.  
-- `SQL_Work/` *(optional)* – SQL schema and sample queries for database integration.
+![Truecaller report page 1](Screenshot%202025-09-19%20141206.png)
 
-## Skills Used
+![Truecaller report page 2](Screenshot%202025-09-19%20142607.png)
 
-- Power BI, Data Analysis, Data Visualization  
-- SQL (optional)
+![Truecaller report page 3](Screenshot%202025-09-19%20142620.png)
 
-## Screenshot
+## Interpreting the data
 
-![Dashboard Screenshot](screenshot.png)
-
----
-
-Feel free to explore the project and see how Truecaller data can be analyzed effectively! 🚀
-
+Repeated review text and the language of each review can affect sentiment scores. The Streamlit demo uses a bundled sample with existing labels. A separate human-labeled test set would be needed to measure classification accuracy.

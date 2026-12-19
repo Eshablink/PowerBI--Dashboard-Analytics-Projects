@@ -1,5 +1,9 @@
 # Truecaller and Spotify analytics
 
+[Open portfolio](https://eshablink.github.io/PAIRADOX/portfolio/) · [Explore Truecaller](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#truecaller) · [Explore Spotify](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#spotify)
+
+The interactive previews run in your browser with sample data. No account or installation is required.
+
 Explore app reviews and music trends using Power BI, Python, Streamlit and Plotly. Select a report for screenshots, or run the dashboards with the included sample files.
 
 | Project | Question | Explore |

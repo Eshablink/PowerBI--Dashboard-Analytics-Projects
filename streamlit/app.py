@@ -5,6 +5,8 @@
 #  Purpose : Portfolio project – Data Analyst / Python Developer
 # ============================================================
 
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -84,7 +86,7 @@ st.markdown("""
 @st.cache_data
 def load_data():
     """Load and return the Spotify dataset. Cached for performance."""
-    df = pd.read_csv("spotify_data.csv")
+    df = pd.read_csv(Path(__file__).resolve().with_name("spotify_data.csv"))
     df["streams_billions"] = (df["streams"] / 1_000_000_000).round(2)
     df["explicit"] = df["explicit"].astype(str)
     return df
@@ -151,6 +153,10 @@ st.markdown("""
     </p>
 </div>
 """, unsafe_allow_html=True)
+
+if filtered.empty:
+    st.info("No tracks match these filters. Select more genres or reduce the minimum popularity.")
+    st.stop()
 
 # ── KPI Cards ─────────────────────────────────────────────────
 k1, k2, k3, k4, k5 = st.columns(5)
@@ -388,7 +394,7 @@ with st.expander("🔍 Click to explore the full dataset"):
     display_df = filtered.copy()
     if search:
         mask = (
-            display_df["track_name"].str.contains(search, case=False, na=False) |
+            display_df["track_name"].str.contains(search, case=False, regex=False, na=False) |
             display_df["artist_name"].str.contains(search, case=False, na=False)
         )
         display_df = display_df[mask]
@@ -416,7 +422,7 @@ st.markdown("""
 <div style='text-align:center; color:#555; font-size:13px; padding:10px 0;'>
     Built with ❤️ by <b style='color:#1db954;'>Dabbara Esha</b> ·
     Data Analyst | Python Developer | SQL &nbsp;·&nbsp;
-    <a href='https://github.com' style='color:#1db954;'>GitHub</a> ·
-    <a href='https://linkedin.com' style='color:#1db954;'>LinkedIn</a>
+    <a href='https://github.com/Eshablink' style='color:#1db954;'>GitHub</a> ·
+    <a href='https://www.linkedin.com/in/esha-dabbara-708177255/' style='color:#1db954;'>LinkedIn</a>
 </div>
 """, unsafe_allow_html=True)

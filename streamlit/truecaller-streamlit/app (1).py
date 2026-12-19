@@ -5,6 +5,8 @@ Description: Interactive dashboard for analyzing Truecaller app reviews,
              sentiment trends, spam mentions, and rating distributions.
 """
 
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -150,7 +152,7 @@ div[data-testid="metric-container"]      { background: transparent !important; }
 # ── Data loading ─────────────────────────────────────────────────────────────
 @st.cache_data
 def load_data():
-    df = pd.read_csv("truecaller_reviews.csv")
+    df = pd.read_csv(Path(__file__).resolve().with_name("truecaller_reviews.csv"))
     df["date"] = pd.to_datetime(df["date"])
     return df
 
@@ -204,7 +206,7 @@ if selected_ratings:
 if selected_countries:
     df = df[df["country"].isin(selected_countries)]
 if search_term.strip():
-    df = df[df["review_text"].str.contains(search_term.strip(), case=False, na=False)]
+    df = df[df["review_text"].str.contains(search_term.strip(), case=False, regex=False, na=False)]
 
 
 # ── Plotly dark theme helper ──────────────────────────────────────────────────
@@ -420,26 +422,29 @@ with col_wc:
         w.lower() for w in re.findall(r"\b[a-zA-Z]{3,}\b", text_blob)
         if w.lower() not in stop
     )
-    wc = WordCloud(
-        width=700, height=350,
-        background_color="#141927",
-        colormap="cool",
-        max_words=120,
-        prefer_horizontal=0.85,
-        min_font_size=10,
-    ).generate(filtered)
+    if not filtered.strip():
+        st.info("No keywords available for this selection.")
+    else:
+        wc = WordCloud(
+            width=700, height=350,
+            background_color="#141927",
+            colormap="cool",
+            max_words=120,
+            prefer_horizontal=0.85,
+            min_font_size=10,
+        ).generate(filtered)
 
-    fig_wc, ax = plt.subplots(figsize=(8, 4))
-    fig_wc.patch.set_facecolor("#141927")
-    ax.set_facecolor("#141927")
-    ax.imshow(wc, interpolation="bilinear")
-    ax.axis("off")
-    buf = io.BytesIO()
-    plt.savefig(buf, format="png", bbox_inches="tight",
-                facecolor="#141927", dpi=140)
-    buf.seek(0)
-    plt.close(fig_wc)
-    st.image(buf, use_container_width=True)
+        fig_wc, ax = plt.subplots(figsize=(8, 4))
+        fig_wc.patch.set_facecolor("#141927")
+        ax.set_facecolor("#141927")
+        ax.imshow(wc, interpolation="bilinear")
+        ax.axis("off")
+        buf = io.BytesIO()
+        plt.savefig(buf, format="png", bbox_inches="tight",
+                    facecolor="#141927", dpi=140)
+        buf.seek(0)
+        plt.close(fig_wc)
+        st.image(buf, width=700)
 
 with col_country:
     country_cnt = df["country"].value_counts().reset_index()

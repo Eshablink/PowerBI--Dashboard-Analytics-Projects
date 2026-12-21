@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{const pathname=new URL(req.url,'http://localhost').pathname;const file=path.resolve(root,'.'+(pathname==='/'?'/index.html':pathname));if(!file.startsWith(root+'/')||!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404);res.end();return;}res.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json'})[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({headless:true,args:['--no-sandbox']});try{
+ const ctx=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
+ const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port);
+ await page.getByText('11,400 tracks ready',{exact:true}).waitFor();assert.equal(await page.locator('#k-tracks').innerText(),'11,400');
+ assert.match(await page.locator('#model-results').innerText(),/19\.22 MAE/);assert.equal(await page.locator('#genre option').count(),115);
+ await page.screenshot({path:path.join(root,'screenshots/soundpulse-desktop.jpg'),type:'jpeg',quality:72});
+ await page.locator('#genre').selectOption('acoustic');assert.equal(await page.locator('#k-tracks').innerText(),'100');
+ await page.locator('#explicit').selectOption('1');assert.ok(Number((await page.locator('#k-tracks').innerText()).replaceAll(',',''))<=100);
+ await page.locator('#minpop').fill('70');assert.equal(await page.locator('#minvalue').innerText(),'70');
+ await page.locator('#search').fill('zzzzz_no_track_zzz');assert.equal(await page.locator('#k-tracks').innerText(),'0');assert.equal(await page.locator('#export').isDisabled(),true);
+ await page.locator('#reset').click();assert.equal(await page.locator('#k-tracks').innerText(),'11,400');await page.locator('#next').click();assert.match(await page.locator('#page-info').innerText(),/13–24/);await page.locator('#prev').click();assert.match(await page.locator('#page-info').innerText(),/1–12/);
+ await page.locator('#sort').selectOption('track');assert.match(await page.locator('#page-info').innerText(),/1–12/);
+ await page.locator('#genre').selectOption('acoustic');await page.locator('#genre-bars button').first().click();assert.equal(await page.locator('#genre').inputValue(),'acoustic');
+ const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;const csv=fs.readFileSync(await download.path(),'utf8');assert.equal(csv.split('\r\n').length,101);assert.match(csv,/track,artist,genre,popularity/);
+ await page.locator('#reset').click();await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.screenshot({path:path.join(root,'screenshots/soundpulse-mobile.jpg'),type:'jpeg',quality:72});
+ assert.deepEqual(errors,[]);console.log('Browser QA passed: data load, model results, genre/content/score/search filters, empty state, reset, pagination, sorting, chart drill-down, CSV export, responsive layout.');
+ }finally{await browser.close();server.close();}})().catch(e=>{console.error(e);server.close();process.exitCode=1;});

@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {decode,filterRows,summary,rank,histogram,correlation,sortedRows,csv} from '../analytics.mjs';
+const rows=[{id:'1',track:'A',artist:'One',lead:'One',genre:'pop',popularity:100,energy:1,danceability:.8,explicit:0},{id:'2',track:'B',artist:'Two',lead:'Two',genre:'rock',popularity:0,energy:0,danceability:.1,explicit:1},{id:'3',track:'C',artist:'One',lead:'One',genre:'pop',popularity:70,energy:.5,danceability:.5,explicit:0}];
+test('AND filters and search',()=>assert.deepEqual(filterRows(rows,{genre:'pop',search:'one',explicit:'0',min:70}).map(x=>x.id),['1','3']));
+test('empty summaries are not NaN',()=>assert.deepEqual(summary([]),{n:0,mean:null,high:null,artists:0}));
+test('KPI and ranking denominator',()=>{assert.equal(summary(rows).mean,170/3);assert.equal(rank(rows,'genre',2)[0].mean,85);assert.equal(rank(rows,'genre',2).length,1);});
+test('histogram includes score 100 in final bin',()=>{assert.equal(histogram(rows)[9],1);assert.equal(histogram(rows).reduce((a,b)=>a+b),3);});
+test('correlation minimum sample and zero variance',()=>{assert.equal(correlation(rows,'energy'),null);assert.equal(correlation(Array(6).fill(rows[0]),'energy'),null);});
+test('sort stable and CSV escape/formula protection',()=>{assert.equal(sortedRows(rows,'popularity')[1].id,'3');assert.match(csv([{...rows[0],track:'=1+1,"quoted"'}]),/"'=1\+1,""quoted"""/);});
+test('generated dataset integrity and group holdout metadata',()=>{const d=JSON.parse(fs.readFileSync(new URL('../data.json',import.meta.url)));const r=decode(d);assert.equal(r.length,d.meta.sample_rows);assert.equal(new Set(r.map(x=>x.id)).size,r.length);assert.equal(d.meta.source_rows,114000);assert.equal(d.meta.genre_count,114);assert.equal(d.meta.model.train+d.meta.model.test,r.length);assert.ok(r.every(x=>x.popularity>=0&&x.popularity<=100));assert.ok(Number.isFinite(d.meta.model.ridge.mae));});

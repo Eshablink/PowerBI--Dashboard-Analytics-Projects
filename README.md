@@ -1,5 +1,14 @@
 # Truecaller and Spotify analytics
 
+## SoundPulse — Music & Growth Intelligence
+
+**[Try SoundPulse](https://eshablink.github.io/PowerBI--Dashboard-Analytics-Projects/soundpulse/)** · [Project documentation and reproducible ML evaluation](soundpulse/README.md)
+
+The upgraded browser-native music intelligence workspace explores **11,400 unique sampled tracks across 114 genres** from a checksum-verified 114,000-row public catalog snapshot. Interactive filters, popularity distributions, artist comparisons, audio-feature correlations, CSV export and growth experiment hypotheses. A fixed primary-artist holdout compares ridge regression against the training-mean baseline (test MAE 19.222 vs 19.715). This is a limited historical score benchmark, not a forecast or campaign result.
+
+The new project deploys independently of paid APIs or a hosted backend; the public build includes data and is tested with automated browser checks. The original Power BI, Streamlit and Truecaller work is preserved below.
+
+
 [Open portfolio](https://eshablink.github.io/PAIRADOX/portfolio/) · [Explore Truecaller](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#truecaller) · [Explore Spotify](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#spotify)
 
 The interactive previews run in your browser with sample data. No account or installation is required.

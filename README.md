@@ -29,6 +29,10 @@ Explore app reviews and music trends using Power BI, Python, Streamlit and Plotl
 
 A browser-first customer review workspace with keyword-theme analysis, sentiment, ratings, filters, unique-text view and CSV export. This is an illustrative portfolio sample, not independently verified customer feedback. Original work follows.
 
+![Truecaller Intelligence screenshot](assets/truecaller/desktop.jpg)
+
+[Mobile screenshot](assets/truecaller/mobile.jpg)
+
 ## Truecaller
 
 ![Truecaller Power BI report](power%20bi/Trucaller%20analysis/Screenshot%202025-09-19%20141206.png)

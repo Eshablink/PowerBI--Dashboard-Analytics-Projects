@@ -1,4 +1,11 @@
-# Truecaller and Spotify analytics
+# Analytics portfolio — original reports and compatibility demos
+
+The two analytics projects now have independent repositories:
+
+- [SoundPulse — Music & Growth Intelligence](https://github.com/Eshablink/soundpulse)
+- [Truecaller Intelligence — Customer Sentiment & Brand Intelligence](https://github.com/Eshablink/truecaller-intelligence)
+
+This repository preserves the original reports, datasets, notebooks, Streamlit code and existing live URLs. Each independent repository contains a copy of its relevant original work.
 
 ## SoundPulse — Music & Growth Intelligence
 

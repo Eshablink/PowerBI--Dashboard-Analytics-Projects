@@ -8,6 +8,9 @@ The upgraded browser-native music intelligence workspace explores **11,400 uniqu
 
 The new project deploys independently of paid APIs or a hosted backend; the public build includes data and is tested with automated browser checks. The original Power BI, Streamlit and Truecaller work is preserved below.
 
+![SoundPulse desktop dashboard](assets/soundpulse/soundpulse-desktop.jpg)
+
+[View mobile screenshot](assets/soundpulse/soundpulse-mobile.jpg)
 
 [Open portfolio](https://eshablink.github.io/PAIRADOX/portfolio/) · [Explore Truecaller](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#truecaller) · [Explore Spotify](https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#spotify)
 

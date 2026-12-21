@@ -23,6 +23,12 @@ Explore app reviews and music trends using Power BI, Python, Streamlit and Plotl
 | Truecaller | How do review sentiment and mentions of spam vary by year? | [Power BI and notebook](power%20bi/Trucaller%20analysis/) · [Streamlit](streamlit/truecaller-streamlit/) |
 | Spotify | Which genres dominate the track sample, and how does popularity vary by release year? | [Power BI](power%20bi/spotify%20analysis/) · [Streamlit](streamlit/) |
 
+## Truecaller Intelligence
+
+[New review intelligence dashboard](https://eshablink.github.io/PowerBI--Dashboard-Analytics-Projects/truecaller/) · [Sample methodology and limits](truecaller/README.md)
+
+A browser-first customer review workspace with keyword-theme analysis, sentiment, ratings, filters, unique-text view and CSV export. This is an illustrative portfolio sample, not independently verified customer feedback. Original work follows.
+
 ## Truecaller
 
 ![Truecaller Power BI report](power%20bi/Trucaller%20analysis/Screenshot%202025-09-19%20141206.png)

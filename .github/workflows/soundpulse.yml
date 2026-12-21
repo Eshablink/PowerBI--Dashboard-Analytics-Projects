@@ -1,8 +1,8 @@
-name: SoundPulse public demo
+name: Analytics portfolio demos
 on:
   push:
     branches: [main]
-    paths: ['soundpulse/**', '.github/workflows/soundpulse.yml']
+    paths: ['soundpulse/**', 'truecaller/**', '.github/workflows/soundpulse.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,16 +33,27 @@ jobs:
         run: |
           mkdir -p soundpulse/screenshots
           node soundpulse/tests/browser.cjs
+      - name: Prepare and test Truecaller Intelligence
+        run: |
+          python truecaller/prepare_data.py streamlit/truecaller-streamlit/truecaller_reviews.csv
+          node --test truecaller/test.mjs
+          node truecaller/browser.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: truecaller-screenshots
+          path: truecaller/*.jpg
       - uses: actions/upload-artifact@v4
         with:
           name: soundpulse-screenshots
           path: soundpulse/screenshots/
       - name: Package independent public demo
         run: |
-          mkdir -p public/soundpulse/screenshots
+          mkdir -p public/soundpulse/screenshots public/truecaller/screenshots
+          cp truecaller/{index.html,style.css,app.mjs,analytics.mjs,data.json} public/truecaller/
+          cp truecaller/*.jpg public/truecaller/screenshots/
           cp soundpulse/{index.html,style.css,app.mjs,analytics.mjs,data.json} public/soundpulse/
           cp soundpulse/screenshots/*.jpg public/soundpulse/screenshots/
-          printf '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytics portfolio</title><main><h1>Analytics portfolio</h1><p><a href="./soundpulse/">SoundPulse — Music &amp; Growth Intelligence</a></p><p><a href="https://github.com/Eshablink/PowerBI--Dashboard-Analytics-Projects">Original Power BI and Streamlit reports</a></p><p><a href="https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#truecaller">Truecaller interactive preview</a></p><p><a href="https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#spotify">Original Spotify interactive preview</a></p></main></html>' > public/index.html
+          printf '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analytics portfolio</title><main><h1>Analytics portfolio</h1><p><a href="./soundpulse/">SoundPulse — Music &amp; Growth Intelligence</a></p><p><a href="https://github.com/Eshablink/PowerBI--Dashboard-Analytics-Projects">Original Power BI and Streamlit reports</a></p><p><a href="./truecaller/">Truecaller Intelligence — Customer Sentiment &amp; Brand Intelligence</a></p><p><a href="https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#truecaller">Truecaller interactive preview</a></p><p><a href="https://eshablink.github.io/PAIRADOX/portfolio/analytics.html#spotify">Original Spotify interactive preview</a></p></main></html>' > public/index.html
           touch public/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
